@@ -19,6 +19,7 @@ body{margin:0;padding:14px 14px 28px;font-family:system-ui,-apple-system,sans-se
 .tab.on{background:linear-gradient(135deg,#38bdf8,#8b5cf6);color:#fff}
 .box{background:#121a2d;border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:13px;margin-bottom:12px}
 .lbl{display:block;font-size:12px;color:#94a3c4;margin-bottom:8px}
+.gt{font-size:13.5px;font-weight:800;color:#e2e8f0;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.nm{margin-bottom:0}
 .p{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;background:#090d18;color:#f5f7ff;text-align:left}
 .p.on{border-color:#38bdf8;background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(139,92,246,.24))}
@@ -50,7 +51,7 @@ input{width:100%;border:1px solid rgba(148,163,184,.2);border-radius:11px;paddin
 <input id="cs" type="text" inputmode="numeric" placeholder="Своё количество (например, 72)">
 </div>
 <div id="b-prem" class="box hide"><span class="lbl">Срок Telegram Premium</span><div id="g-prem" class="grid nm"></div></div>
-<div id="b-games" class="box hide"><span class="lbl">Пополнение по ID игрока</span><div id="g-games" class="grid nm"></div></div>
+<div id="b-games" class="hide"></div>
 <div class="box">
 <label id="tl" class="lbl" for="ti">Получатель (@username в Telegram)</label>
 <input id="ti" type="text" placeholder="@username" autocomplete="off">
@@ -64,22 +65,23 @@ input{width:100%;border:1px solid rgba(148,163,184,.2);border-radius:11px;paddin
 <div class="box"><div class="sum"><span id="sl"></span><b id="tp"></b></div></div>
 <a id="go" class="go" href="#">Оформить заказ</a>
 <script>
-const C={title:"Feshop",seller:"ferrydoo",reviews:"reweivs",starRub:1.28,minStars:50,stars:[50,100,250,500,1000,2500],prem:[["p3","Premium 3 мес.",1190],["p6","Premium 6 мес.",1590],["p12","Premium 12 мес.",2890]],games:[["u60","PUBG: 60 UC",95],["u325","PUBG: 325 UC",460],["u660","PUBG: 660 UC",910],["u1800","PUBG: 1800 UC",2290],["b30","Brawl: 30 гем.",195],["b80","Brawl: 80 гем.",470],["b170","Brawl: 170 гем.",940],["c500","Clash: 500 гем.",480],["m86","MLBB: 86 алм.",165],["m257","MLBB: 257 алм.",475],["tb250","Tanks Blitz: 250 зол.",95],["tb1500","Tanks Blitz: 1500 зол.",490]]};
-const B={stars:["Отправка звёзд по @username","Минимальная цена без накрутки. Любое число от 50."],prem:["Подарочный Telegram Premium","Гифт-подписка на 3, 6 или 12 месяцев."],games:["Донат в игры по цифровому ID","Поле принимает только цифры без букв и пробелов."]};
+const C={title:"Feshop",seller:"ferrydoo",reviews:"reweivs",starRub:1.28,minStars:50,stars:[50,100,250,500,1000,2500],prem:[["p3","Telegram Premium 3 мес.",1190],["p6","Telegram Premium 6 мес.",1590],["p12","Telegram Premium 12 мес.",2890]],cats:[["PUBG Mobile",[["u60","60 UC",95],["u325","325 UC",460],["u660","660 UC",910],["u1800","1800 UC",2290]]],["Brawl Stars",[["b30","30 гемов",195],["b80","80 гемов",470],["b170","170 гемов",940]]],["Clash of Clans",[["c500","500 гемов",480]]],["Mobile Legends: Bang Bang",[["m86","86 алмазов",165],["m257","257 алмазов",475]]],["Tanks Blitz",[["tb250","250 золота",95],["tb1500","1500 золота",490]]]]};
+const B={stars:["Отправка звёзд по @username","Минимальная цена без накрутки. Любое число от 50."],prem:["Подарочный Telegram Premium","Гифт-подписка на 3, 6 или 12 месяцев."],games:["Донат в игры по цифровому ID","Выбери игру ниже. Поле ID принимает только цифры."]};
+const sl=String.fromCharCode(47),tgLink=u=>"https:"+sl+sl+"t.me"+sl+u.replace(/^@/,"");
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
 const $=id=>document.getElementById(id),rub=v=>Math.ceil(v).toLocaleString("ru-RU")+" ₽";
+const allG=[];C.cats.forEach(c=>c[1].forEach(x=>allG.push([x[0],c[0]+" — "+x[1],x[2]])));
 const S={k:"stars",st:100,pr:"p3",gm:"u60"};$("t").textContent=C.title;
 const openTg=(e,u)=>{if(tg&&tg.openTelegramLink){e.preventDefault();tg.openTelegramLink(u);}};
-const rvUrl="https://t.me"+C.reviews.replace(/^@/,"");
-$("rv").href=rvUrl;$("rv").onclick=e=>openTg(e,rvUrl);
+const rvUrl=tgLink(C.reviews);$("rv").href=rvUrl;$("rv").onclick=e=>openTg(e,rvUrl);
 function cur(){
 if(S.k==="stars")return{name:S.st+" Stars",rub:Math.ceil(S.st*C.starRub),n:S.st};
-const a=S.k==="prem"?C.prem:C.games,id=S.k==="prem"?S.pr:S.gm,f=a.find(x=>x[0]===id)||a[0];
+const a=S.k==="prem"?C.prem:allG,id=S.k==="prem"?S.pr:S.gm,f=a.find(x=>x[0]===id)||a[0];
 return{name:f[1],rub:Math.ceil(f[2]),n:1};
 }
 function urlFor(o,to){
 const nt=$("nt").value.trim(),ex=nt?"\nКомментарий: "+nt:"";
-return "https://t.me"+C.seller.replace(/^@/,"")+"?text="+encodeURIComponent("Заказ ("+C.title+"):\nТовар: "+o.name+"\nПолучатель: "+to+ex+"\nСумма: "+o.rub+" ₽");
+return tgLink(C.seller)+"?text="+encodeURIComponent("Заказ ("+C.title+"):\nТовар: "+o.name+"\nПолучатель: "+to+ex+"\nСумма: "+o.rub+" ₽");
 }
 function sync(){const o=cur();$("go").href=urlFor(o,$("ti").value.trim()||(S.k==="games"?"0":"@username"));$("sl").textContent=o.name;$("tp").textContent=rub(o.rub);}
 function draw(){
@@ -91,13 +93,13 @@ $("tl").textContent=gm?"ID игрока (только цифры)":"Получа
 ti.placeholder=gm?"Например: 5123456789":"@username";
 ti.setAttribute("inputmode",gm?"numeric":"text");
 if(gm)ti.value=ti.value.replace(/\D+/g,"");
-const fill=(id,arr,sel,fn)=>{const g=$(id);g.innerHTML="";arr.forEach(x=>{const b=document.createElement("button");b.type="button";b.className=sel(x)?"p on":"p";b.innerHTML=fn(x);g.appendChild(b);});};
-fill("g-stars",C.stars,n=>S.st===n,n=>"<b>"+n+" Stars</b><span>"+rub(n*C.starRub)+"</span>");
+const fill=(el,arr,sel,fn)=>{el.innerHTML="";arr.forEach(x=>{const b=document.createElement("button");b.type="button";b.className=sel(x)?"p on":"p";b.innerHTML=fn(x);el.appendChild(b);});};
+fill($("g-stars"),C.stars,n=>S.st===n,n=>"<b>"+n+" Stars</b><span>"+rub(n*C.starRub)+"</span>");
 document.querySelectorAll("#g-stars .p").forEach((b,i)=>b.onclick=()=>{S.st=C.stars[i];$("cs").value="";draw();});
-fill("g-prem",C.prem,x=>S.pr===x[0],x=>"<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>");
+fill($("g-prem"),C.prem,x=>S.pr===x[0],x=>"<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>");
 document.querySelectorAll("#g-prem .p").forEach((b,i)=>b.onclick=()=>{S.pr=C.prem[i][0];draw();});
-fill("g-games",C.games,x=>S.gm===x[0],x=>"<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>");
-document.querySelectorAll("#g-games .p").forEach((b,i)=>b.onclick=()=>{S.gm=C.games[i][0];draw();});
+const bg=$("b-games");bg.innerHTML="";
+C.cats.forEach(c=>{const box=document.createElement("div");box.className="box";const h=document.createElement("div");h.className="gt";h.textContent=c[0];const gr=document.createElement("div");gr.className="grid nm";fill(gr,c[1],x=>S.gm===x[0],x=>"<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>");gr.querySelectorAll(".p").forEach((b,i)=>b.onclick=()=>{S.gm=c[1][i][0];draw();});box.appendChild(h);box.appendChild(gr);bg.appendChild(box);});
 $("er").textContent="";sync();
 }
 document.querySelectorAll(".tab").forEach(e=>e.onclick=()=>{S.k=e.dataset.k;draw();});
