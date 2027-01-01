@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Магазин Stars, Premium и игр</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #111318);
+      --card: var(--tg-theme-secondary-bg-color, #1b1f27);
+      --text: var(--tg-theme-text-color, #f4f6fa);
+      --hint: var(--tg-theme-hint-color, #98a2b3);
+      --accent: var(--tg-theme-button-color, #2aabee);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(152, 162, 179, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 32px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--hint);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      color: var(--hint);
+      margin-bottom: 8px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .preset.active {
+      border-color: var(--accent);
+      background: rgba(42, 171, 238, 0.14);
+    }
+
+    .preset-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .preset-price {
+      font-size: 12px;
+      color: var(--hint);
+      margin-top: 2px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .error {
+      color: #ff6b6b;
+      font-size: 12px;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-text);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="shopTitle">Stars &amp; Donate</h1>
+  <p class="subtitle">Выдача по @username или ID игрока без входа в аккаунт</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="stars">Stars</button>
+    <button class="tab" data-tab="premium">Premium</button>
+    <button class="tab" data-tab="games">Игры</button>
+  </div>
+
+  <div id="tab-stars" class="panel">
+    <span class="label">Выбери пакет или введи своё количество</span>
+    <div id="starsPresets" class="presets"></div>
+    <input id="customStars" type="number" inputmode="numeric" placeholder="Своё количество (от 50)" />
+  </div>
+
+  <div id="tab-premium" class="panel hidden">
+    <span class="label">Срок подарочной подписки Telegram Premium</span>
+    <div id="premiumPresets" class="presets"></div>
+  </div>
+
+  <div id="tab-games" class="panel hidden">
+    <span class="label">Выбери игровой пакет</span>
+    <div id="gamesPresets" class="presets"></div>
+  </div>
+
+  <div class="panel">
+    <label id="targetLabel" class="label" for="targetInput">Получатель (@username в Telegram)</label>
+    <input id="targetInput" type="text" placeholder="@username" autocomplete="off" />
+    <div id="errorText" class="error"></div>
+  </div>
+
+  <div class="panel">
+    <div class="summary">
+      <span id="selectedLabel">100 Stars</span>
+      <span id="totalPrice" class="total">158 ₽</span>
+    </div>
+  </div>
+
+  <button id="submitBtn" class="submit-btn">Оформить заказ</button>
+
+  <script>
+    const CONFIG = {
+      shopTitle: "Stars & Donate",
+      sellerUsername: "your_username",
+      starPriceRub: 1.58,
+      minStars: 50,
+      starPackages:,
+      premiumPackages: [
+        { id: "prem_3", title: "Premium 3 мес.", price: 1190 },
+        { id: "prem_6", title: "Premium 6 мес.", price: 1590 },
+        { id: "prem_12", title: "Premium 12 мес.", price: 2890 }
+      ],
+      gamePackages: [
+        { id: "pubg_60", title: "PUBG: 60 UC", price: 95 },
+        { id: "pubg_325", title: "PUBG: 325 UC", price: 460 },
+        { id: "bs_80", title: "Brawl Stars: 80 гем.", price: 470 },
+        { id: "ml_86", title: "MLBB: 86 алм.", price: 165 }
+      ]
+    };
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const state = {
+      tab: "stars",
+      stars: 100,
+      premiumId: CONFIG.premiumPackages[0].id,
+      gameId: CONFIG.gamePackages[0].id
+    };
+
+    const $ = (id) => document.getElementById(id);
+    $("shopTitle").textContent = CONFIG.shopTitle;
+
+    function formatRub(value) {
+      return `${Math.ceil(value).toLocaleString("ru-RU")} ₽`;
+    }
+
+    function renderStars() {
+      const box = $("starsPresets");
+      box.innerHTML = "";
+      CONFIG.starPackages.forEach((amount) => {
+        const btn = document.createElement("button");
+        btn.className = `preset ${state.stars === amount ? "active" : ""}`;
+        btn.innerHTML = `<span class="preset-title">${amount} Stars</span><span class="preset-price">${formatRub(amount * CONFIG.starPriceRub)}</span>`;
+        btn.onclick = () => {
+          state.stars = amount;
+          $("customStars").value = "";
+          renderAll();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderPremium() {
+      const box = $("premiumPresets");
+      box.innerHTML = "";
+      CONFIG.premiumPackages.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = `preset ${state.premiumId === item.id ? "active" : ""}`;
+        btn.innerHTML = `<span class="preset-title">${item.title}</span><span class="preset-price">${formatRub(item.price)}</span>`;
+        btn.onclick = () => {
+          state.premiumId = item.id;
+          renderAll();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderGames() {
+      const box = $("gamesPresets");
+      box.innerHTML = "";
+      CONFIG.gamePackages.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = `preset ${state.gameId === item.id ? "active" : ""}`;
+        btn.innerHTML = `<span class="preset-title">${item.title}</span><span class="preset-price">${formatRub(item.price)}</span>`;
+        btn.onclick = () => {
+          state.gameId = item.id;
+          renderAll();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function getOrder() {
+      if (state.tab === "stars") {
+        const qty = Number(state.stars) || 0;
+        return {
+          category: "stars",
+          title: `${qty} Stars`,
+          amount: qty,
+          price: Math.ceil(qty * CONFIG.starPriceRub)
+        };
+      }
+      if (state.tab === "premium") {
+        const item = CONFIG.premiumPackages.find((p) => p.id === state.premiumId);
+        return {
+          category: "premium",
+          title: item.title,
+          amount: 1,
+          price: Math.ceil(item.price)
+        };
+      }
+      const item = CONFIG.gamePackages.find((g) => g.id === state.gameId);
+      return {
+        category: "games",
+        title: item.title,
+        amount: 1,
+        price: Math.ceil(item.price)
+      };
+    }
+
+    function renderAll() {
+      document.querySelectorAll(".tab").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tab === state.tab);
+      });
+      $("tab-stars").classList.toggle("hidden", state.tab !== "stars");
+      $("tab-premium").classList.toggle("hidden", state.tab !== "premium");
+      $("tab-games").classList.toggle("hidden", state.tab !== "games");
+
+      if (state.tab === "games") {
+        $("targetLabel").textContent = "ID игрока (и сервер, если нужен)";
+        $("targetInput").placeholder = "Например: 5123456789";
+      } else {
+        $("targetLabel").textContent = "Получатель (@username в Telegram)";
+        $("targetInput").placeholder = "@username";
+      }
+
+      renderStars();
+      renderPremium();
+      renderGames();
+
+      const order = getOrder();
+      $("selectedLabel").textContent = order.title;
+      $("totalPrice").textContent = formatRub(order.price);
+      $("errorText").textContent = "";
+    }
+
+    document.querySelectorAll(".tab").forEach((el) => {
+      el.onclick = () => {
+        state.tab = el.dataset.tab;
+        renderAll();
+      };
+    });
+
+    $("customStars").addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.stars = Number.isFinite(val) ? val : 0;
+      renderStars();
+      const order = getOrder();
