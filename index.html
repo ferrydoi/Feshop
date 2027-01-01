@@ -6,29 +6,41 @@
 <title>Feshop</title>
 <script src="https://telegram.org"></script>
 <style>
-:root{--bg:var(--tg-theme-bg-color,#111318);--card:var(--tg-theme-secondary-bg-color,#1b1f27);--tx:var(--tg-theme-text-color,#f4f6fa);--hn:var(--tg-theme-hint-color,#98a2b3);--ac:var(--tg-theme-button-color,#2aabee);--at:var(--tg-theme-button-text-color,#fff);--bd:rgba(152,162,179,.24)}
+:root{--bg:#0b0f1a;--card:#131a2b;--tx:#f5f7ff;--hn:#93a1c2;--ac:#38bdf8;--ac2:#818cf8;--bd:rgba(148,163,184,.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:16px 14px 28px;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
-h1{margin:0 0 4px;font-size:21px}.sub{margin:0 0 14px;font-size:13px;color:var(--hn)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:12px}
-.tab{border:0;border-radius:9px;padding:10px 6px;font-size:13px;font-weight:600;background:0;color:var(--hn)}
-.tab.on{background:var(--ac);color:var(--at)}
-.box{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
-.lbl{display:block;font-size:12px;color:var(--hn);margin-bottom:8px}
+body{margin:0;padding:14px 14px 28px;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top right,#1d2b53 0%,#0b0f1a 52%);color:var(--tx);min-height:100vh}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:16px;margin-bottom:12px;background:linear-gradient(135deg,#2563eb 0%,#7c3aed 58%,#ec4899 100%);box-shadow:0 10px 28px rgba(79,70,229,.35)}
+.hero:after{content:"";position:absolute;right:-26px;top:-26px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.16)}
+.badge{display:inline-block;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);margin-bottom:8px}
+.hero h1{margin:0 0 4px;font-size:23px;letter-spacing:.2px}
+.hero p{margin:0;font-size:12.5px;opacity:.92;max-width:88%}
+.promo{border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:12.5px;line-height:1.35;border:1px solid rgba(255,255,255,.14);background:linear-gradient(120deg,rgba(56,189,248,.18),rgba(168,85,247,.18))}
+.promo b{display:block;font-size:13.5px;margin-bottom:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(19,26,43,.92);padding:5px;border-radius:14px;border:1px solid var(--bd);margin-bottom:12px}
+.tab{border:0;border-radius:10px;padding:10px 4px;font-size:13px;font-weight:700;background:0;color:var(--hn);cursor:pointer;transition:.15s}
+.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 14px rgba(56,189,248,.35)}
+.box{background:rgba(19,26,43,.92);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.lbl{display:block;font-size:12px;color:var(--hn);margin-bottom:9px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.p{border:1px solid var(--bd);border-radius:10px;padding:10px;background:0;color:var(--tx);text-align:left}
-.p.on{border-color:var(--ac);background:rgba(42,171,238,.16)}
-.p b{display:block;font-size:14px}.p span{display:block;font-size:12px;color:var(--hn);margin-top:2px}
-input{width:100%;border:1px solid var(--bd);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--tx)}
-.sum{display:flex;justify-content:space-between;align-items:center;font-size:15px}.sum b{font-size:20px}
-.err{color:#ff6b6b;font-size:12px;margin-top:6px;min-height:15px}
-.go{width:100%;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:700;background:var(--ac);color:var(--at)}
+.grid.no-mb{margin-bottom:0}
+.p{border:1px solid var(--bd);border-radius:12px;padding:11px 10px;background:rgba(11,15,26,.65);color:var(--tx);text-align:left;cursor:pointer;transition:.15s}
+.p.on{border-color:#38bdf8;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(129,140,248,.22));box-shadow:0 0 0 1px rgba(56,189,248,.35) inset}
+.p b{display:block;font-size:13.5px}.p span{display:block;font-size:12px;color:#cbd5e1;margin-top:3px}
+input{width:100%;border:1px solid var(--bd);border-radius:11px;padding:11px 12px;font-size:15px;background:#0b0f1a;color:var(--tx);outline:none}
+input:focus{border-color:#38bdf8}
+.sum{display:flex;justify-content:space-between;align-items:center;font-size:14.5px}.sum b{font-size:21px;color:#7dd3fc}
+.err{color:#fb7185;font-size:12px;margin-top:7px;min-height:15px}
+.go{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:15.5px;font-weight:800;text-align:center;text-decoration:none;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;box-shadow:0 8px 22px rgba(99,102,241,.4);cursor:pointer}
 .hide{display:none}
 </style>
 </head>
 <body>
+<div class="hero">
+<span class="badge">Быстрая выдача 24/7</span>
 <h1 id="t">Feshop</h1>
-<p class="sub">Выдача по @username или ID игрока без входа в аккаунт</p>
+<p>Telegram Stars, подарочный Premium и донат по ID без входа в аккаунт</p>
+</div>
+<div id="promo" class="promo"></div>
 <div class="tabs">
 <button type="button" class="tab on" data-k="stars">Stars</button>
 <button type="button" class="tab" data-k="prem">Premium</button>
@@ -39,17 +51,18 @@ input{width:100%;border:1px solid var(--bd);border-radius:10px;padding:11px 12px
 <div id="g-stars" class="grid"></div>
 <input id="cs" type="number" inputmode="numeric" placeholder="Своё количество (от 50)">
 </div>
-<div id="b-prem" class="box hide"><span class="lbl">Срок Telegram Premium</span><div id="g-prem" class="grid"></div></div>
-<div id="b-games" class="box hide"><span class="lbl">Игровой пакет</span><div id="g-games" class="grid"></div></div>
+<div id="b-prem" class="box hide"><span class="lbl">Срок подарочной подписки Telegram Premium</span><div id="g-prem" class="grid no-mb"></div></div>
+<div id="b-games" class="box hide"><span class="lbl">Пополнение по ID игрока</span><div id="g-games" class="grid no-mb"></div></div>
 <div class="box">
 <label id="tl" class="lbl" for="ti">Получатель (@username в Telegram)</label>
 <input id="ti" type="text" placeholder="@username" autocomplete="off">
 <div id="er" class="err"></div>
 </div>
 <div class="box"><div class="sum"><span id="sl"></span><b id="tp"></b></div></div>
-<button type="button" id="go" class="go">Оформить заказ</button>
+<a id="go" class="go" href="#">Оформить заказ</a>
 <script>
-const C={title:"Feshop",seller:"ferrydoo",starRub:1.58,minStars:50,stars:[50,100,250,500],prem:[["p3","Premium 3 мес.",1190],["p6","Premium 6 мес.",1590],["p12","Premium 12 мес.",2890]],games:[["u60","PUBG: 60 UC",95],["u325","PUBG: 325 UC",460],["b80","Brawl: 80 гем.",470],["m86","MLBB: 86 алм.",165]]};
+const C={title:"Feshop",seller:"ferrydoo",starRub:1.58,minStars:50,stars:[50,100,250,500,1000,2500],prem:[["p3","Premium 3 мес.",1190],["p6","Premium 6 мес.",1590],["p12","Premium 12 мес.",2890]],games:[["u60","PUBG: 60 UC",95],["u325","PUBG: 325 UC",460],["u660","PUBG: 660 UC",910],["u1800","PUBG: 1800 UC",2290],["b30","Brawl: 30 гем.",195],["b80","Brawl: 80 гем.",470],["b170","Brawl: 170 гем.",940],["c500","Clash: 500 гем.",480],["m86","MLBB: 86 алм.",165],["m257","MLBB: 257 алм.",475],["tb250","Tanks Blitz: 250 зол.",95],["tb1500","Tanks Blitz: 1500 зол.",490]]};
+const B={stars:["Отправка звёзд по @username","Без пароля и входа — просто укажи ник получателя."],prem:["Подарочный Telegram Premium","Оформляется гифт-подпиской на 3, 6 или 12 месяцев."],games:["Донат в популярные игры по ID","PUBG Mobile, Brawl Stars, Clash of Clans, MLBB и Tanks Blitz."]};
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
 const $=id=>document.getElementById(id),rub=v=>Math.ceil(v).toLocaleString("ru-RU")+" ₽";
 const S={k:"stars",st:100,pr:"p3",gm:"u60"};$("t").textContent=C.title;
@@ -58,9 +71,21 @@ if(S.k==="stars")return{name:S.st+" Stars",rub:Math.ceil(S.st*C.starRub),n:S.st}
 const a=S.k==="prem"?C.prem:C.games,id=S.k==="prem"?S.pr:S.gm,f=a.find(x=>x[0]===id)||a[0];
 return{name:f[1],rub:Math.ceil(f[2]),n:1};
 }
+function orderUrl(o,to){
+const msg="Заказ ("+C.title+"):\nТовар: "+o.name+"\nПолучатель: "+to+"\nСумма: "+o.rub+" ₽";
+const host="t.me";
+return "https://"+host+"/"+C.seller.replace(/^@/,"")+"?text="+encodeURIComponent(msg);
+}
+function syncGo(){
+const o=cur(),to=$("ti").value.trim()||"@username";
+$("go").href=orderUrl(o,to);
+$("sl").textContent=o.name;
+$("tp").textContent=rub(o.rub);
+}
 function draw(){
 document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.dataset.k===S.k));
 ["stars","prem","games"].forEach(k=>$("b-"+k).classList.toggle("hide",S.k!==k));
+$("promo").innerHTML="<b>"+B[S.k][0]+"</b>"+B[S.k][1];
 $("tl").textContent=S.k==="games"?"ID игрока (и сервер, если нужен)":"Получатель (@username в Telegram)";
 $("ti").placeholder=S.k==="games"?"Например: 5123456789":"@username";
 const gs=$("g-stars");gs.innerHTML="";
@@ -69,17 +94,17 @@ const gp=$("g-prem");gp.innerHTML="";
 C.prem.forEach(x=>{const b=document.createElement("button");b.type="button";b.className=S.pr===x[0]?"p on":"p";b.innerHTML="<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>";b.onclick=()=>{S.pr=x[0];draw();};gp.appendChild(b);});
 const gg=$("g-games");gg.innerHTML="";
 C.games.forEach(x=>{const b=document.createElement("button");b.type="button";b.className=S.gm===x[0]?"p on":"p";b.innerHTML="<b>"+x[1]+"</b><span>"+rub(x[2])+"</span>";b.onclick=()=>{S.gm=x[0];draw();};gg.appendChild(b);});
-const o=cur();$("sl").textContent=o.name;$("tp").textContent=rub(o.rub);$("er").textContent="";
+$("er").textContent="";syncGo();
 }
 document.querySelectorAll(".tab").forEach(e=>e.onclick=()=>{S.k=e.dataset.k;draw();});
-$("cs").oninput=e=>{const v=parseInt(e.target.value,10);S.st=v>0?v:0;const o=cur();$("sl").textContent=o.name;$("tp").textContent=rub(o.rub);$("er").textContent="";};
-$("go").onclick=()=>{
+$("cs").oninput=e=>{const v=parseInt(e.target.value,10);S.st=v>0?v:0;document.querySelectorAll("#g-stars .p").forEach(b=>b.classList.toggle("on",b.textContent.startsWith(S.st+" Stars")));$("er").textContent="";syncGo();};
+$("ti").oninput=syncGo;
+$("go").onclick=e=>{
 const o=cur(),to=$("ti").value.trim();
-if(S.k==="stars"&&o.n<C.minStars){$("er").textContent="Минимум — "+C.minStars+" Stars";return;}
-if(!to){$("er").textContent=S.k==="games"?"Укажи ID игрока":"Укажи @username";return;}
-const msg="Заказ ("+C.title+"):\nТовар: "+o.name+"\nПолучатель: "+to+"\nСумма: "+o.rub+" ₽";
-const url="https://t.me"+C.seller.replace(/^@/,"")+"?text="+encodeURIComponent(msg);
-if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else location.href=url;
+if(S.k==="stars"&&o.n<C.minStars){e.preventDefault();$("er").textContent="Минимум — "+C.minStars+" Stars";return;}
+if(!to){e.preventDefault();$("er").textContent=S.k==="games"?"Укажи ID игрока":"Укажи @username";return;}
+const url=orderUrl(o,to);
+if(tg&&typeof tg.openTelegramLink==="function"){e.preventDefault();tg.openTelegramLink(url);}
 };
 draw();
 </script>
